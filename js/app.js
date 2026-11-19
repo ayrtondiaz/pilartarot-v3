@@ -187,7 +187,7 @@
     step("icons", PT.ui.hydrateIcons);
     step("chrome", PT.ui.updateChrome);
     step("router", PT.router.start);
-    window.__ptLoaded = true;
+    window.__ptLoaded = PT.CATALOG.length > 0;
   }
 
   PT.app = { boot: boot, rerender: rerender };
