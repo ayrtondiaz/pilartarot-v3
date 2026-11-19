@@ -9,14 +9,22 @@
 
   var SECTIONS = [
     { id: "sobre", label: "Sobre Pilar" },
+    { id: "resenas", label: "Reseñas" },
     { id: "agenda", label: "Agenda" },
     { id: "circulo", label: "Círculo Pilar" },
     { id: "condiciones", label: "Condiciones" },
     { id: "contacto", label: "Contacto" }
   ];
 
+  function sections() {
+    return SECTIONS.filter(function (s) {
+      return s.id !== "resenas" || PT.REVIEWS.length > 0;
+    });
+  }
+
   function render() {
     var L = C.LOYALTY;
+    var I = PT.INTRO;
     var A = C.AGENDA;
     var K = C.CONTACT;
     return (
@@ -24,24 +32,31 @@
       esc(C.HERO.kicker) +
       "</p><h1>Pilar</h1></div></header>" +
       '<nav class="jump" aria-label="Secciones de esta pantalla"><div class="seg seg-scroll">' +
-      SECTIONS.map(function (s) {
+      sections()
+        .map(function (s) {
         return '<button type="button" class="seg-btn" data-act="jump" data-target="sec-' + s.id + '">' + esc(s.label) + "</button>";
-      }).join("") +
+        })
+        .join("") +
       "</div></nav>" +
       '<section class="block about" id="sec-sobre" tabindex="-1" aria-labelledby="aboutTitle">' +
       '<div class="pilar-photo">' +
-      PT.ui.picture("hero-foto", "Pilar Tarot", 540, 535, { eager: true, sizes: "(max-width: 960px) 80vw, 420px" }) +
+      PT.ui.introPhoto("about-img") +
       "</div>" +
       '<div class="pilar-copy"><h2 id="aboutTitle">' +
-      esc(C.HERO.name) +
-      '</h2><p class="lead">' +
-      esc(C.HERO.copy) +
-      '</p><div class="btn-row"><a class="btn primary" href="#/explorar">Ver servicios</a>' +
+      esc(I.title) +
+      "</h2>" +
+      I.text
+        .map(function (t, i) {
+          return '<p class="' + (i === 0 ? "lead" : "muted") + '">' + esc(t) + "</p>";
+        })
+        .join("") +
+      '<div class="btn-row"><a class="btn primary" href="#/explorar">Ver servicios</a>' +
       '<a class="btn ghost" href="' +
       esc(U.waUrl(C.WA_TEXT.help)) +
       '" target="_blank" rel="noopener noreferrer">' +
       icon("whatsapp", 18) +
       "Escribir a Pilar</a></div></div></section>" +
+      PT.ui.reviewsHTML(0, "sec-resenas") +
       // agenda
       '<section class="block" id="sec-agenda" tabindex="-1" aria-labelledby="agendaTitle">' +
       '<p class="eyebrow">Agenda</p><h2 id="agendaTitle">' +

@@ -237,6 +237,66 @@
     );
   };
 
+  // ---- reviews ("Reseñas"): the whole section is empty (and so hidden) when no review is visible -------
+  function reviewDate(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || "");
+    if (!m) return "";
+    try {
+      return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).toLocaleDateString("es", { year: "numeric", month: "long", timeZone: "UTC" });
+    } catch (err) {
+      return m[1] + "-" + m[2];
+    }
+  }
+
+  function reviewCard(r) {
+    var svc = r.service && PT.byId[r.service] ? PT.byId[r.service].name : "";
+    var date = reviewDate(r.date);
+    var stars = "";
+    for (var i = 1; i <= 5; i++) stars += i <= r.rating ? "★" : "☆";
+    return (
+      '<li class="review"><p class="review-stars" role="img" aria-label="' +
+      r.rating +
+      ' de 5 estrellas"><span aria-hidden="true">' +
+      stars +
+      "</span></p>" +
+      '<blockquote class="review-text">' +
+      esc(r.text) +
+      "</blockquote>" +
+      '<p class="review-by"><b>' +
+      esc(r.name) +
+      "</b>" +
+      (svc ? '<span class="review-svc">' + esc(svc) + "</span>" : "") +
+      (date ? '<span class="review-date">' + esc(date) + "</span>" : "") +
+      "</p></li>"
+    );
+  }
+
+  // max: how many to show (all when omitted)
+  ui.reviewsHTML = function (max, id) {
+    var list = PT.REVIEWS.slice(0, max || PT.REVIEWS.length);
+    if (!list.length) return "";
+    return (
+      '<section class="block reviews" id="' +
+      (id || "resenas") +
+      '" tabindex="-1" aria-labelledby="revTitle">' +
+      '<div class="block-head"><div><p class="eyebrow">Opiniones</p><h2 id="revTitle">Reseñas</h2></div></div>' +
+      '<ul class="review-grid">' +
+      list.map(reviewCard).join("") +
+      "</ul></section>"
+    );
+  };
+
+  // intro photo: a plain image from a relative path (sanitized in config.js)
+  ui.introPhoto = function (cls) {
+    return (
+      '<img class="' +
+      (cls || "intro-img") +
+      '" src="./' +
+      esc(PT.INTRO.photo) +
+      '" alt="Pilar" width="120" height="120" decoding="async" loading="lazy">'
+    );
+  };
+
   // ---- region / currency controls -------------------------------------------------------
   ui.countrySelectHTML = function (id) {
     var current = PT.pricing.getCountry();

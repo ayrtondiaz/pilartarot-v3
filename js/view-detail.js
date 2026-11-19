@@ -71,10 +71,6 @@
     }
     var cur = PT.ui.activeCurrency();
     var inCartQty = PT.store.qtyOf(item.id);
-    var intent = null;
-    C.INTENTS.forEach(function (i) {
-      if (!intent && i.cats.indexOf(item.category) !== -1) intent = i;
-    });
     var rel = related(item);
 
     var altList = PT.ui
@@ -96,7 +92,10 @@
       "Volver</button>" +
       "</div>" +
       '<header class="detail-head"><p class="eyebrow"><a href="#/explorar' +
-      (intent ? "?i=" + intent.id : "") +
+      "?d=" +
+      C.doorOf(item) +
+      "&c=" +
+      encodeURIComponent(item.category) +
       '">' +
       esc(item.category) +
       "</a> · " +

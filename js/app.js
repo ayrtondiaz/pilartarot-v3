@@ -54,8 +54,11 @@
   acts["set-currency"] = function (el) {
     PT.store.setCurrency(el.getAttribute("data-cur"));
   };
-  acts.seg = function (el) {
-    PT.views.explorar.setSeg(el.getAttribute("data-seg"));
+  acts.door = function (el) {
+    PT.views.explorar.setDoor(el.getAttribute("data-door"));
+  };
+  acts.cat = function (el) {
+    PT.views.explorar.setCat(el.getAttribute("data-cat"));
   };
   acts["clear-q"] = function () {
     PT.views.explorar.clearQuery();

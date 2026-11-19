@@ -105,7 +105,7 @@
     }
   ];
 
-  // Popular combos shown in the home carousel
+  // Popular combos, shown first in the home carousel (other combos follow automatically)
   content.FEATURED_IDS = [
     "humillacion-retorno",
     "sanacion-vincular-endulzamiento",
@@ -117,19 +117,37 @@
     "limpieza-sanacion-rompe-ego-retorno-reconciliación"
   ];
 
-  // Explore segments (based on kind / category)
-  content.SEGMENTS = [
-    { id: "todo", label: "Todo" },
-    { id: "lecturas", label: "Lecturas" },
-    { id: "rituales", label: "Rituales" },
-    { id: "combos", label: "Combos" }
+  // The two top-level doors. Membership is decided by the service kind, never by the category name,
+  // so categories created from the content panel land in the right door automatically.
+  content.DOORS = [
+    { id: "lecturas", label: "Lecturas", hint: "Tarot, preguntas y tarot libre", icon: "eye", tint: 268 },
+    { id: "hechizos", label: "Hechizos", hint: "Rituales, sanaciones, aperturas, amarres y combos", icon: "stars", tint: 330 }
   ];
 
-  content.segmentMatches = function (segId, item) {
-    if (segId === "lecturas") return item.kind === "reading" || item.kind === "question";
-    if (segId === "rituales") return (item.kind === "ritual" || item.kind === "healing") && item.category !== "Combos";
-    if (segId === "combos") return item.category === "Combos";
-    return true;
+  content.doorOf = function (item) {
+    return item.kind === "reading" || item.kind === "question" ? "lecturas" : "hechizos";
+  };
+
+  content.doorById = function (id) {
+    for (var i = 0; i < content.DOORS.length; i++) if (content.DOORS[i].id === id) return content.DOORS[i];
+    return null;
+  };
+
+  // subcategories ("subramas") of a door, in catalog order: [{ name, count }]
+  content.categoriesOf = function (doorId, items) {
+    var order = [];
+    var counts = {};
+    (items || PT.CATALOG).forEach(function (x) {
+      if (doorId && content.doorOf(x) !== doorId) return;
+      if (!counts[x.category]) {
+        counts[x.category] = 0;
+        order.push(x.category);
+      }
+      counts[x.category]++;
+    });
+    return order.map(function (name) {
+      return { name: name, count: counts[name] };
+    });
   };
 
   content.KIND_LABEL = { reading: "Lectura", question: "Pregunta", ritual: "Ritual", healing: "Sanación" };

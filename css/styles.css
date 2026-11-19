@@ -275,6 +275,8 @@ textarea { resize: vertical; min-height: 110px; }
 .hero-block .kicker { margin-bottom: 10px; }
 .hero-block .lead { margin-top: 14px; }
 .block { margin-top: 44px; }
+.block-tight { margin-top: 26px; }
+.head-tools { display: flex; align-items: center; gap: 8px; }
 .block-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
 .view-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 12px 0 14px; }
 .view-head h1 { margin-top: 4px; }
@@ -286,19 +288,39 @@ textarea { resize: vertical; min-height: 110px; }
 .empty-ico { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: rgba(124, 58, 237, 0.2); color: var(--accent-ink); }
 .two-col { display: grid; gap: 16px; margin-top: 16px; }
 
-/* ---- intent tiles ---------------------------------------------------------------------- */
-.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.tile {
-  position: relative; display: grid; align-content: start; gap: 8px; height: 100%; min-height: 168px; padding: 16px; border-radius: var(--r-lg);
-  background: linear-gradient(160deg, hsl(var(--tint) 62% 20% / 0.85), var(--surface) 72%);
-  border: 1px solid hsl(var(--tint) 60% 62% / 0.3); overflow: hidden;
+/* ---- doors (Lecturas / Hechizos) and the compact intent row ------------------------------------------- */
+.hero-block .display { font-size: clamp(1.8rem, 7.5vw, 2.6rem); margin-bottom: 16px; }
+.doors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.door {
+  position: relative; display: grid; align-content: start; gap: 8px; height: 100%; min-height: 188px; padding: 16px; border-radius: var(--r-xl);
+  background: linear-gradient(160deg, hsl(var(--tint) 62% 24% / 0.95), var(--surface) 80%);
+  border: 1px solid hsl(var(--tint) 60% 62% / 0.4); overflow: hidden;
   transition: transform 0.2s var(--ease), border-color 0.2s;
 }
-.tile:hover { transform: translateY(-3px); border-color: hsl(var(--tint) 70% 72% / 0.6); }
-.tile-ico { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 14px; background: hsl(var(--tint) 80% 70% / 0.15); color: hsl(var(--tint) 95% 84%); }
-.tile-title { font-family: var(--font-display); font-weight: 600; font-size: 1.08rem; line-height: 1.15; letter-spacing: -0.015em; }
-.tile-hint { color: #c9c2dc; font-size: 0.84rem; line-height: 1.35; }
-.tile-foot { align-self: end; display: flex; align-items: center; justify-content: space-between; margin-top: auto; font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+.door:hover { transform: translateY(-3px); border-color: hsl(var(--tint) 70% 72% / 0.7); }
+.door-ico { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 16px; background: hsl(var(--tint) 80% 70% / 0.18); color: hsl(var(--tint) 95% 86%); }
+.door-title { font-family: var(--font-display); font-weight: 700; font-size: 1.55rem; line-height: 1.05; letter-spacing: -0.025em; }
+.door-hint { color: #d2cbe4; font-size: 0.86rem; line-height: 1.35; }
+.door-foot { align-self: end; display: flex; align-items: center; justify-content: space-between; margin-top: auto; font-size: 0.82rem; color: #c9c2dc; font-weight: 600; }
+.hero-block .searchbox { margin-top: 14px; padding-right: 4px; }
+.intent-row { margin-top: 14px; }
+.intent-label { font-size: 0.84rem; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+.pills {
+  display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px var(--gutter) 6px;
+  margin: 0 calc(var(--gutter) * -1); scroll-padding-left: var(--gutter);
+}
+.pills::-webkit-scrollbar { display: none; }
+.pill {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 14px; border-radius: 999px;
+  background: var(--surface-2); border: 1px solid var(--line-strong); color: var(--text); font-size: 0.88rem; font-weight: 600; white-space: nowrap;
+}
+.pill:hover { background: var(--surface-3); }
+.pill .ico { color: var(--accent); }
+.pill.is-on { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
+.pill-n { font-size: 0.78rem; opacity: 0.85; }
+.pills-sub { margin-top: 10px; }
+.pills-sub[hidden] { display: none; }
+.group-door { opacity: 0.8; }
 
 /* ---- how it works -------------------------------------------------------------------------- */
 .how { padding: 22px 18px; border-radius: var(--r-xl); background: rgba(255, 255, 255, 0.035); border: 1px solid var(--line); }
@@ -323,6 +345,22 @@ textarea { resize: vertical; min-height: 110px; }
 .fcard-name { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; line-height: 1.15; }
 .fcard-desc { color: var(--muted); font-size: 0.9rem; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
 .fcard-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; align-self: end; }
+
+/* ---- combos highlight, mini intro, reviews ------------------------------------------------------------------------ */
+.combos { padding: 16px 0 0; border-radius: var(--r-xl); }
+.intro-card { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: start; padding: 18px; border-radius: var(--r-xl); background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); }
+.intro-img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 2px solid rgba(180, 156, 255, 0.5); background: var(--surface-2); }
+.intro-copy h2 { margin: 4px 0 8px; font-size: 1.4rem; }
+.intro-copy p { color: #d9d3ea; margin-bottom: 6px; }
+.intro-copy p.eyebrow { color: var(--accent); margin-bottom: 0; }
+.about-img { width: 100%; max-width: 460px; aspect-ratio: 540 / 535; height: auto; object-fit: cover; border-radius: var(--r-xl); border: 1px solid var(--line); background: var(--surface-2); }
+.review-grid { display: grid; gap: 12px; }
+.review { display: grid; gap: 10px; align-content: start; padding: 16px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); }
+.review-stars { color: var(--warm); font-size: 1.15rem; letter-spacing: 0.12em; line-height: 1; }
+.review-text { color: #e4dff2; overflow-wrap: anywhere; white-space: pre-line; }
+.review-by { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 0.88rem; color: var(--muted); }
+.review-by b { color: var(--text); }
+.review-svc { color: var(--accent-ink); }
 
 /* ---- Pilar intro / about ------------------------------------------------------------------------ */
 .pilar-intro, .about, .contact { display: grid; gap: 22px; }
@@ -574,7 +612,12 @@ body[data-route="servicio"] .toast, body[data-route="carrito"] .toast { bottom: 
 @media (min-width: 640px) {
   :root { --gutter: 28px; }
   h1 { font-size: 2.4rem; }
-  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .doors { gap: 16px; }
+  .door { min-height: 210px; padding: 22px; }
+  .door-title { font-size: 1.9rem; }
+  .intro-card { grid-template-columns: 140px minmax(0, 1fr); gap: 24px; padding: 24px; }
+  .intro-img { width: 140px; height: 140px; }
+  .review-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .steps3 { grid-template-columns: repeat(3, 1fr); }
   .formgrid { grid-template-columns: 1fr 1fr; }
   .formgrid .full { grid-column: 1 / -1; }
@@ -620,7 +663,9 @@ body[data-route="servicio"] .toast, body[data-route="carrito"] .toast { bottom: 
   .view-head { padding-top: 24px; }
   h1 { font-size: 2.8rem; }
   .xtool { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; }
-  .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .review-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pills { margin: 0; padding-left: 2px; padding-right: 2px; }
+  .pills-sub { margin-top: 12px; }
   .toast { bottom: 28px; }
   body[data-route="servicio"] .toast, body[data-route="carrito"] .toast { bottom: 28px; }
   .block { margin-top: 64px; }
@@ -644,7 +689,6 @@ body[data-route="servicio"] .toast, body[data-route="carrito"] .toast { bottom: 
 }
 
 @media (min-width: 1200px) {
-  .tiles { gap: 16px; }
   .detail-grid { grid-template-columns: minmax(0, 1fr) 420px; }
 }
 
